@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card form-card fade-in">
+
+  <h3 class="form-title">Login</h3>
+
+  <form method="post"
+        data-otp="true"
+        data-otp-title="Enter the code we sent to your email"
+        class="ajax-form">
+
+    <!-- REQUIRED HIDDEN FIELDS FOR OTP -->
+    <input type="hidden" name="otp_verified" id="otp_verified" value="0">
+    <input type="hidden" name="otp_session" id="otp_session">
+    <input type="hidden" name="otp_action" value="login">
+
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      <input class="form-input" type="text" name="username" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" type="password" name="password" required>
+    </div>
+
+    <a href="#" id="forgotPasswordLink" class="text-sm" style="display:block;margin-bottom:10px;">
+      Forgot password?
+    </a>
+
+    <button class="btn-primary submit-btn">Login</button>
+
+  </form>
+</div>
+
+
+<!-- ======================== -->
+<!-- OTP MODAL (existing)     -->
+<!-- ======================== -->
+<div id="otp-modal" class="modal" aria-hidden="true">
+  <div class="modal-panel">
+    <button class="modal-close">&times;</button>
+    <h3>Enter OTP Code</h3>
+    <form id="otp-form" class="otp-form ajax-form">
+      <input type="hidden" name="otp_session" id="otp_session">
+      <div class="field">
+        <input type="text" id="otp_input" placeholder="Enter 6-digit code" required>
+      </div>
+      <div id="otp-status" class="text-muted"></div>
+      <button type="submit" class="btn-primary">Verify</button>
+      <button type="button" id="resend-otp" class="btn-ghost">Resend OTP</button>
+    </form>
+  </div>
+</div>
+
+
+<!-- ======================== -->
+<!-- FORGOT PASSWORD MODAL     -->
+<!-- ======================== -->
+<div id="forgotPasswordModal" class="modal hidden">
+  <div class="modal-panel">
+    <button class="modal-close">&times;</button>
+    <h3>Reset Password</h3>
+    <p>Enter your email to receive a reset code.</p>
+
+    <input type="email" id="forgotEmail" class="form-input" placeholder="Email address">
+    <div id="forgotError" class="text-danger small"></div>
+
+    <button id="forgotSendOtp" class="btn-primary" style="margin-top:10px;">Send OTP</button>
+  </div>
+</div>
+
+
+<!-- ======================== -->
+<!-- RESET PASSWORD MODAL      -->
+<!-- ======================== -->
+<div id="resetPasswordModal" class="modal hidden">
+  <div class="modal-panel">
+    <button class="modal-close">&times;</button>
+    <h3>Set New Password</h3>
+
+    <input type="password" id="newPassword" class="form-input" placeholder="New password">
+    <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm password" style="margin-top:10px;">
+
+    <div id="resetError" class="text-danger small"></div>
+
+    <button id="resetPasswordBtn" class="btn-primary" style="margin-top:10px;">Reset Password</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

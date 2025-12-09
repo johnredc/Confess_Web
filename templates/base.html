@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ConfessU - School Confession Wall</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="navbar">
+      <div class="brand">ConfessU</div>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="/">Home</a>
+        {% if current_user.is_authenticated %}
+          <a class="btn btn-ghost" href="/dashboard">Dashboard</a>
+          <a class="btn btn-primary" href="/create">+ New</a>
+          <form method="get" action="/logout" style="display:inline"><button class="btn btn-ghost">Logout</button></form>
+        {% else %}
+          <a class="btn btn-ghost" href="/login">Login</a>
+          <a class="btn btn-primary" href="/register">Register</a>
+        {% endif %}
+        <button id="theme-toggle" class="btn btn-ghost">🌙</button>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div style="margin:12px 0">
+          {% for cat,msg in messages %}
+            <div class="card">{{msg}}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <footer style="text-align:center;color:var(--muted);margin:28px 0">Made for students — be kind. Report any harmful content to school staff.</footer>
+  </div>
+  <script src="/static/js/app.js"></script>
+  <!-- Loading overlay injected by app.js (fallback) -->
+  <div id="loading-overlay" aria-hidden="true"><div class="spinner"></div></div>
+
+<!-- OTP Verification Modal -->
+<div id="otp-modal" class="modal" aria-hidden="true" role="dialog" aria-label="OTP verification">
+  <div class="modal-panel">
+    <button class="modal-close" aria-label="Close">&times;</button>
+    <h3 id="otp-modal-title">Verify one-time code</h3>
+    <p id="otp-modal-desc">We've sent a 6-digit code to your email. Enter it below to continue.</p>
+    <form id="otp-form" class="otp-form">
+      <input type="hidden" name="otp_session" id="otp_session" value="">
+      <div class="field">
+        <label for="otp_input">OTP code</label>
+        <input id="otp_input" name="otp" inputmode="numeric" pattern="\d{6}" maxlength="6" required />
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
+        <button type="submit" class="btn btn-primary">Verify</button>
+        <button type="button" id="resend-otp" class="btn">Resend</button>
+        <span id="otp-status" style="margin-left:8px;color:var(--muted);font-size:0.9rem"></span>
+      </div>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

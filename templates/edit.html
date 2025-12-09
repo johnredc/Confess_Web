@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card form-card fade-in">
+
+  <h3 class="form-title">Edit Confession</h3>
+
+  <form method="post">
+
+    <div class="form-group">
+      <label class="form-label">Title</label>
+      <input class="form-input" name="title" value="{{ confession.title }}" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Content</label>
+      <textarea class="form-textarea" name="content" required>{{ confession.content }}</textarea>
+    </div>
+
+    <button class="btn-primary submit-btn">Save Changes</button>
+
+  </form>
+
+</div>
+{% endblock %}

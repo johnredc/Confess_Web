@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero card">
+  <div>
+    <h1>ConfessU</h1>
+    <p class="meta">A safe place to share thoughts — anonymously if you prefer.</p>
+  </div>
+  <div>
+    <a href="/create" class="btn btn-primary">Post a confession</a>
+  </div>
+</section>
+
+<div class="grid" style="margin-top:18px">
+  <div>
+    {% for c in confessions %}
+      <article class="card post">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="post-title">{{ c.title }}</div>
+            <div class="meta">{{ c.created_at.strftime('%b %d, %Y %H:%M') }} • {{ 'Anonymous' if c.is_anonymous else (c.author.username if c.author else 'Unknown') }}</div>
+          </div>
+          <div>
+            <a href="/details/{{c.id}}" class="btn btn-ghost">Open</a>
+          </div>
+        </div>
+        <p style="margin-top:12px">{{ c.content[:300] }}{% if c.content|length>300 %}...{% endif %}</p>
+        {% if c.image %}<img src="/uploads/{{c.image}}" class="post-image">{% endif %}
+        <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+          <div class="reactions">
+            {% for emo,label in [('like','👍'),('love','❤️'),('laugh','😂'),('sad','😢')] %}
+              <button class="reaction-btn" data-id="{{c.id}}" data-reaction="{{emo}}">{{label}} <span class="count">{{ c.reactions|selectattr('reaction','equalto',emo)|list|length }}</span></button>
+            {% endfor %}
+          </div>
+          <div class="meta"><small>{{ c.comments|length }} comments</small></div>
+        </div>
+      </article>
+    {% else %}
+      <div class="card">No confessions yet — be the first to share.</div>
+    {% endfor %}
+  </div>
+  <aside class="sidebar">
+    <div class="card">
+      <h4>Quick Actions</h4>
+      <a class="btn btn-primary" href="/create">Write a confession</a>
+    </div>
+    <div class="card">
+      <h4>Guidelines</h4>
+      <p class="meta">Respect privacy. No harassment. Report anything dangerous to staff.</p>
+    </div>
+  </aside>
+</div>
+{% endblock %}

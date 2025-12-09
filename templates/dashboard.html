@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Your Dashboard</h3>
+<div class="card">
+  <a class="btn btn-primary" href="/create">New Confession</a>
+</div>
+{% for c in confessions %}
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-weight:700">{{ c.title }}</div>
+        <div class="meta"><small>{{ c.created_at.strftime('%b %d, %Y') }}</small></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="btn btn-ghost" href="/details/{{c.id}}">View</a>
+        <a class="btn btn-primary" href="/edit/{{c.id}}">Edit</a>
+        <form method="post" action="{{ url_for('delete_confession', id=c.id) }}"
+              onsubmit="return confirm('Delete this confession?')">
+            <button class="btn btn-ghost">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% else %}
+  <div class="card">You haven't posted anything yet.</div>
+{% endfor %}
+{% endblock %}

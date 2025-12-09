@@ -1,0 +1,23 @@
+
+const themeToggle = document.getElementById('theme-toggle');
+function setTheme(t){ document.documentElement.setAttribute('data-theme', t); localStorage.setItem('theme', t); themeToggle.textContent = t==='dark' ? '☀️' : '🌙'; }
+(function(){ const t = localStorage.getItem('theme') || 'light'; setTheme(t); })();
+themeToggle && themeToggle.addEventListener('click', ()=> setTheme(document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark'));
+
+document.addEventListener('click', async e=>{
+  const btn = e.target.closest('.reaction-btn');
+  if(!btn) return;
+  const id = btn.dataset.id; const reaction = btn.dataset.reaction;
+  const url = `/react/confession/${id}`;
+  const res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({reaction})});
+  if(res.ok){ const j=await res.json(); 
+    document.querySelectorAll(`.reaction-btn[data-id='${id}']`).forEach(b=>{ const emo=b.dataset.reaction; const span=b.querySelector('.count'); if(span) span.textContent = j.counts[emo]||0 });
+  }
+});
+
+document.addEventListener('click', async e=>{
+  const btn = e.target.closest('.react-comment-btn'); if(!btn) return;
+  const id = btn.dataset.id; const reaction = btn.dataset.reaction;
+  const res = await fetch(`/react/comment/${id}`, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({reaction})});
+  if(res.ok){ const j=await res.json(); document.querySelectorAll(`.react-comment-btn[data-id='${id}']`).forEach(b=>{ const emo=b.dataset.reaction; const span=b.querySelector('.count'); if(span) span.textContent = j.counts[emo]||0 }); }
+});

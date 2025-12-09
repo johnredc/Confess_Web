@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ConfessU - School Confession Wall</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="navbar">
+      <div class="brand">ConfessU</div>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="/">Home</a>
+        {% if current_user.is_authenticated %}
+          <a class="btn btn-ghost" href="/dashboard">Dashboard</a>
+          <a class="btn btn-primary" href="/create">+ New</a>
+          <form method="get" action="/logout" style="display:inline"><button class="btn btn-ghost">Logout</button></form>
+        {% else %}
+          <a class="btn btn-ghost" href="/login">Login</a>
+          <a class="btn btn-primary" href="/register">Register</a>
+        {% endif %}
+        <button id="theme-toggle" class="btn btn-ghost">🌙</button>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div style="margin:12px 0">
+          {% for cat,msg in messages %}
+            <div class="card">{{msg}}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <footer style="text-align:center;color:var(--muted);margin:28px 0">Made for students — be kind. Report any harmful content to school staff.</footer>
+  </div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

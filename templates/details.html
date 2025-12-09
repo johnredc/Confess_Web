@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<article class="card">
+  <h2>{{ confession.title }}</h2>
+
+  <div class="meta">
+    {{ confession.created_at.strftime('%b %d, %Y %H:%M') }}
+    •
+    {{ 'Anonymous' if confession.is_anonymous else (confession.author.username if confession.author else 'Unknown') }}
+  </div>
+
+  {% if confession.image %}
+    <img src="{{ url_for('uploaded_file', filename=confession.image) }}" class="post-image">
+  {% endif %}
+
+
+  <p style="margin-top:12px">{{ confession.content }}</p>
+
+  <div class="reactions" style="margin-top:12px">
+    {% for emo, label in [('like','👍'), ('love','❤️'), ('laugh','😂'), ('sad','😢')] %}
+      <button class="reaction-btn"
+              data-id="{{ confession.id }}"
+              data-reaction="{{ emo }}">
+        {{ label }}
+        <span class="count">
+          {{ confession.reactions | selectattr('reaction', 'equalto', emo) | list | length }}
+        </span>
+      </button>
+    {% endfor %}
+  </div>
+</article>
+
+<section class="card">
+  <h4>Comments</h4>
+
+  {% if current_user.is_authenticated %}
+    <form method="post" action="/comment/{{ confession.id }}">
+      <textarea name="content" placeholder="Add a comment..." required></textarea>
+      <div style="margin-top:8px"><button class="btn btn-primary">Comment</button></div>
+    </form>
+  {% else %}
+    <div class="meta">Please <a href="/login">login</a> to comment.</div>
+  {% endif %}
+
+  {% for cm in confession.comments %}
+    <div class="comment">
+      <div class="meta">
+        <strong>{{ cm.author.username if cm.author else 'Anonymous' }}</strong>
+        •
+        <small>{{ cm.created_at.strftime('%b %d %H:%M') }}</small>
+      </div>
+
+      <p>{{ cm.content }}</p>
+
+      <div class="reactions small">
+        {% for emo, label in [('like','👍'),('love','❤️'),('laugh','😂'),('sad','😢')] %}
+          <button class="react-comment-btn"
+                  data-id="{{ cm.id }}"
+                  data-reaction="{{ emo }}">
+            {{ label }}
+            <span class="count">
+              {{ cm.reactions | selectattr('reaction','equalto', emo) | list | length }}
+            </span>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+  {% else %}
+    <div class="meta">No comments yet.</div>
+  {% endfor %}
+
+</section>
+
+{% endblock %}
